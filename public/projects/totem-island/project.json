@@ -1,0 +1,30 @@
+{
+  "slug": "totem-island",
+  "title": "tOTEM iSLANd",
+  "year": 2026,
+  "engine": "Unity",
+  "genre": [
+    "DIORAMA"
+  ],
+  "my_roles": [
+    "3D MODELING",
+    "Shaders",
+    "VFX",
+    "art director",
+    "Level design"
+  ],
+  "short_description": "A hygge beach diorama",
+  "short_summary": "",
+  "contributions": "",
+  "description": "",
+  "cover_image": "media/cover-cover-background-a4-300dpi.png",
+  "cover_image_show_in_quick_glance": true,
+  "video_url": "",
+  "play_link": "",
+  "download_link": "",
+  "quick_glance_size": "small",
+  "display_order": 0,
+  "is_published": true,
+  "screenshots": [],
+  "content_blocks": []
+}
