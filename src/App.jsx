@@ -11,6 +11,7 @@ import ProjectDetail from '@/pages/ProjectDetail';
 import About from '@/pages/About';
 import Contact from '@/pages/Contact';
 import QuickGlance from '@/pages/QuickGlance';
+import Admin from '@/pages/Admin';
 
 const AuthenticatedApp = () => {
   // Render the public static portfolio.
@@ -23,6 +24,7 @@ const AuthenticatedApp = () => {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/quick-glance" element={<QuickGlance />} />
+          <Route path="/admin" element={<Admin />} />
         </Route>
         <Route path="*" element={<PageNotFound />} />
       </Routes>

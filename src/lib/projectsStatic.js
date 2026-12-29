@@ -1,11 +1,9 @@
 // Static (file-based) project data source.
 //
-// Reads the local JSON under /projects/ and returns project objects in the
-// shape existing components (Home, Quick Glance, Project Detail, navigation)
-// expect, so they render without any changes.
-//
-//   - Catalog:  /projects/index.json           (ordered by display_order)
-//   - Project:  /projects/<slug>/project.json  (full data)
+// Auto-discovers projects from /projects/<slug>/project.json at build time
+// (ordered by display_order) and returns project objects in the shape existing
+// components (Home, Quick Glance, Project Detail, navigation) expect, so they
+// render without any changes.
 //
 // Relative media paths stored as "media/..." are resolved to
 // "./projects/<slug>/media/..." so they load from the exported files. External
