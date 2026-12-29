@@ -20,11 +20,16 @@ export default function ProjectDetail() {
   const { visitProject } = useGameState();
 
   useEffect(() => {
+    let cancelled = false;
     getProject(id).then((p) => {
+      if (cancelled) return;
       setProject(p);
       setLoading(false);
-      visitProject(id);
+      if (p) visitProject(id);
     });
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -37,11 +42,6 @@ export default function ProjectDetail() {
     allProjects.length > 1 && currentIndex !== -1 ? allProjects[(currentIndex + 1) % allProjects.length] : null;
 
   const origin = useLocation().state?.from === "quick-glance" ? "quick-glance" : "projects";
-  const hasAdditionalContent = Boolean(
-    project.video_url ||
-    (project.content_blocks || []).length ||
-    (project.screenshots || []).length
-  );
 
   const leftRef = useRef(null);
   const [leftHeight, setLeftHeight] = useState(null);
@@ -67,6 +67,12 @@ export default function ProjectDetail() {
       </div>
     );
   }
+
+  const hasAdditionalContent = Boolean(
+    project.video_url ||
+    (project.content_blocks || []).length ||
+    (project.screenshots || []).length
+  );
 
   return (
     <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-8 md:py-10">
