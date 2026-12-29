@@ -1,0 +1,31 @@
+{
+  "slug": "m-a-r-b-l-e-solar-grand-prix",
+  "title": "M.A.R.B.L.E. Solar grand prix",
+  "year": 2026,
+  "engine": "Unity",
+  "genre": [
+    "Comedy",
+    "Experimental",
+    "Visual Novel",
+    "Action"
+  ],
+  "my_roles": [
+    "Game Design",
+    "UI",
+    "VIDEO EDITOR"
+  ],
+  "short_description": "",
+  "short_summary": "",
+  "contributions": "",
+  "description": "",
+  "cover_image": "media/cover-cover-01.jpg",
+  "cover_image_show_in_quick_glance": true,
+  "video_url": "",
+  "play_link": "https://aaaaatlas.itch.io/marble-sgp",
+  "download_link": "",
+  "quick_glance_size": "small",
+  "display_order": 0,
+  "is_published": true,
+  "screenshots": [],
+  "content_blocks": []
+}
