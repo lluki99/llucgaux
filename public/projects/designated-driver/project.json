@@ -1,0 +1,30 @@
+{
+  "slug": "designated-driver",
+  "title": "Designated Driver",
+  "year": 2026,
+  "engine": "Unity",
+  "genre": [
+    "Action",
+    "casual",
+    "Comedy"
+  ],
+  "my_roles": [
+    "Game Design",
+    "Level design",
+    "3D MODELING"
+  ],
+  "short_description": "Pick up the boys and get to the party!",
+  "short_summary": "",
+  "contributions": "<p></p>",
+  "description": "",
+  "cover_image": "media/cover-gameplay-screenshot.png",
+  "cover_image_show_in_quick_glance": true,
+  "video_url": "",
+  "play_link": "https://aaaaatlas.itch.io/designated-driver",
+  "download_link": "",
+  "quick_glance_size": "small",
+  "display_order": 10,
+  "is_published": true,
+  "screenshots": [],
+  "content_blocks": []
+}
