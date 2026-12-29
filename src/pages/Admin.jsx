@@ -30,15 +30,18 @@ import {
   detectLocalAdmin,
   fileToBase64,
   isValidSlug,
+  loadCustomTags,
   loadGitHubConfig,
   loadProjectsFromBundle,
   loadProjectsFromGitHub,
   loadProjectsFromLocal,
+  mergeUniqueTags,
   normalizeMediaForStorage,
   reorderProjectsGitHub,
   reorderProjectsLocal,
   resolveAdminPreviewMedia,
   sanitizeFilename,
+  saveCustomTags,
   saveGitHubConfig,
   saveProjectGitHub,
   saveProjectLocal,
@@ -48,52 +51,62 @@ import {
 } from "@/lib/adminStorage";
 import { toArray } from "@/lib/utils";
 
-function TagListInput({ label, values, onChange, suggestions = [], placeholder = "Add item..." }) {
+function TagListInput({ label, values, onChange, options = [], onAddOption, placeholder = "Add item..." }) {
   const [draft, setDraft] = useState("");
   const current = toArray(values);
-  const lowerSet = new Set(current.map((v) => String(v).toLowerCase()));
+  const selectedLower = new Set(current.map((v) => String(v).toLowerCase()));
+  const optionsByLower = new Map(options.map((opt) => [String(opt).toLowerCase(), opt]));
+  const allOptions = mergeUniqueTags(options, current);
+
+  const toggleOption = (opt) => {
+    const key = String(opt).toLowerCase();
+    if (selectedLower.has(key)) {
+      onChange(current.filter((v) => String(v).toLowerCase() !== key));
+    } else {
+      onChange([...current, opt]);
+    }
+  };
 
   const addItem = (raw) => {
     const clean = String(raw || "").trim();
     if (!clean) return;
-    if (lowerSet.has(clean.toLowerCase())) {
-      setDraft("");
-      return;
+    const key = clean.toLowerCase();
+    const canonical = optionsByLower.get(key) || clean;
+    if (!selectedLower.has(key)) {
+      onChange([...current, canonical]);
     }
-    onChange([...current, clean]);
+    if (!optionsByLower.has(key) && onAddOption) {
+      onAddOption(clean);
+    }
     setDraft("");
   };
 
-  const removeItem = (idx) => {
-    onChange(current.filter((_, i) => i !== idx));
-  };
-
-  const availableSuggestions = suggestions.filter((s) => !lowerSet.has(String(s).toLowerCase()));
-
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       <label className="block font-mono text-[11px] uppercase tracking-widest text-white/70">
         {label}
       </label>
 
-      {current.length > 0 && (
+      {allOptions.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {current.map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              className="inline-flex items-center gap-1.5 border-2 border-[#FF3CAC] bg-[#FF3CAC]/15 px-2.5 py-0.5 font-mono text-[11px] uppercase text-[#FF3CAC]"
-            >
-              {item}
+          {allOptions.map((opt) => {
+            const selected = selectedLower.has(String(opt).toLowerCase());
+            return (
               <button
+                key={opt}
                 type="button"
-                onClick={() => removeItem(idx)}
-                aria-label={`Remove ${item}`}
-                className="hover:text-white"
+                onClick={() => toggleOption(opt)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                  selected
+                    ? "border-2 border-[#FF3CAC] bg-[#FF3CAC]/20 text-[#FF3CAC] font-bold"
+                    : "border border-white/30 text-white/60 hover:border-[#FFEB3B] hover:text-[#FFEB3B]"
+                }`}
               >
-                <X size={11} />
+                {selected ? <Check size={11} /> : <span>+</span>}
+                <span>{opt}</span>
               </button>
-            </span>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -119,21 +132,6 @@ function TagListInput({ label, values, onChange, suggestions = [], placeholder =
           Add
         </button>
       </div>
-
-      {availableSuggestions.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {availableSuggestions.slice(0, 14).map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => addItem(s)}
-              className="border border-white/25 px-2 py-0.5 font-mono text-[10px] uppercase text-white/50 hover:border-[#FFEB3B] hover:text-[#FFEB3B] transition-colors"
-            >
-              + {s}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
@@ -312,13 +310,37 @@ export default function Admin() {
     initialize();
   }, [initialize]);
 
+  const [customTags, setCustomTags] = useState(loadCustomTags);
+
+  const rememberTag = useCallback((kind, value) => {
+    const clean = String(value || "").trim();
+    if (!clean) return;
+    setCustomTags((prev) => {
+      const next = {
+        ...prev,
+        [kind]: mergeUniqueTags(prev[kind], [clean]),
+      };
+      return saveCustomTags(next);
+    });
+  }, []);
+
   const allGenres = useMemo(
-    () => [...new Set(projects.flatMap((p) => toArray(p.genre)))].sort((a, b) => a.localeCompare(b)),
-    [projects],
+    () =>
+      mergeUniqueTags(
+        projects.flatMap((p) => toArray(p.genre)),
+        toArray(draft?.genre),
+        customTags.genres,
+      ),
+    [projects, draft?.genre, customTags.genres],
   );
   const allRoles = useMemo(
-    () => [...new Set(projects.flatMap((p) => toArray(p.my_roles)))].sort((a, b) => a.localeCompare(b)),
-    [projects],
+    () =>
+      mergeUniqueTags(
+        projects.flatMap((p) => toArray(p.my_roles)),
+        toArray(draft?.my_roles),
+        customTags.roles,
+      ),
+    [projects, draft?.my_roles, customTags.roles],
   );
 
   const orderChanged = useMemo(() => {
@@ -1197,15 +1219,17 @@ export default function Admin() {
                           label="Genres"
                           values={draft.genre}
                           onChange={(genre) => updateDraft({ genre })}
-                          suggestions={allGenres}
-                          placeholder="e.g. puzzle, platformer..."
+                          options={allGenres}
+                          onAddOption={(tag) => rememberTag("genres", tag)}
+                          placeholder="e.g. diorama, puzzle..."
                         />
                         <TagListInput
                           label="My Roles"
                           values={draft.my_roles}
                           onChange={(my_roles) => updateDraft({ my_roles })}
-                          suggestions={allRoles}
-                          placeholder="e.g. Game Design, Shaders..."
+                          options={allRoles}
+                          onAddOption={(tag) => rememberTag("roles", tag)}
+                          placeholder="e.g. Technical Artist, Lighting..."
                         />
                       </div>
 

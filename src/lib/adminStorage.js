@@ -11,6 +11,51 @@ export const WARN_FILE_BYTES = 20 * 1024 * 1024;
 export const MAX_FILE_BYTES = 95 * 1024 * 1024;
 
 const GH_CONFIG_STORAGE_KEY = "llucgaux_admin_gh_config";
+const CUSTOM_TAGS_STORAGE_KEY = "llucgaux_admin_custom_tags";
+
+export function mergeUniqueTags(...lists) {
+  const seen = new Map();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const entry of list) {
+      if (typeof entry !== "string") continue;
+      const clean = entry.trim();
+      if (!clean) continue;
+      const key = clean.toLowerCase();
+      if (!seen.has(key)) seen.set(key, clean);
+    }
+  }
+  return Array.from(seen.values()).sort((a, b) =>
+    a.localeCompare(b, undefined, { sensitivity: "base" }),
+  );
+}
+
+export function loadCustomTags() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_TAGS_STORAGE_KEY);
+    if (!raw) return { genres: [], roles: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      genres: mergeUniqueTags(parsed?.genres),
+      roles: mergeUniqueTags(parsed?.roles),
+    };
+  } catch {
+    return { genres: [], roles: [] };
+  }
+}
+
+export function saveCustomTags({ genres = [], roles = [] }) {
+  const clean = {
+    genres: mergeUniqueTags(genres),
+    roles: mergeUniqueTags(roles),
+  };
+  try {
+    localStorage.setItem(CUSTOM_TAGS_STORAGE_KEY, JSON.stringify(clean));
+  } catch {
+    // ignore storage quota errors
+  }
+  return clean;
+}
 
 export function loadGitHubConfig() {
   try {

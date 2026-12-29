@@ -46,11 +46,11 @@ export default function ProjectGrid({ projects }) {
     [projects]
   );
   const roles = useMemo(
-    () => [...new Set(projects.flatMap((p) => p.my_roles || []))].sort(),
+    () => [...new Set(projects.flatMap((p) => p.my_roles || []))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })),
     [projects]
   );
   const genres = useMemo(
-    () => [...new Set(projects.flatMap((p) => toArray(p.genre)))].sort(),
+    () => [...new Set(projects.flatMap((p) => toArray(p.genre)))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })),
     [projects]
   );
 
