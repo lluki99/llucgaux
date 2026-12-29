@@ -268,18 +268,18 @@ const inlineStaticAssetsPlugin = {
       const assetPath = path.join(distDir, src.replace(/^\.\//, ''))
       const js = fs.readFileSync(assetPath, 'utf8')
       generatedAssets.push(assetPath)
-      inlineScript = `<script>${js.replace(/<\/script/gi, '<\\/script')}</script>`
+      inlineScript = `<script type="module">${js.replace(/<\/script/gi, '<\\/script')}</script>`
       return ''
     })
-    html = html.replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/, (_tag, href) => {
+    html = html.replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/g, (_tag, href) => {
       const assetPath = path.join(distDir, href.replace(/^\.\//, ''))
       const css = fs.readFileSync(assetPath, 'utf8')
       generatedAssets.push(assetPath)
       return `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`
     })
 
-    // The original Vite module script was deferred automatically. The inline
-    // classic script must run after the root element has been parsed.
+    // Keeping type="module" supports Rollup ES module output (e.g. export default ...)
+    // while staying self-contained with zero external fetches (works on GitHub Pages and file://).
     const bodyEnd = html.lastIndexOf('</body>')
     if (bodyEnd === -1 || !inlineScript) {
       throw new Error('Could not inline the application script into the generated HTML')
