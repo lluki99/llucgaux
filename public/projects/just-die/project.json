@@ -14,7 +14,7 @@
   "content_blocks": [],
   "title": "Just Die",
   "screenshots": [],
-  "contributions": "<p>Just&nbsp;Die&nbsp;is&nbsp;a&nbsp;2D&nbsp;puzzle&nbsp;game&nbsp;prototype&nbsp;where&nbsp;death&nbsp;is&nbsp;the&nbsp;core&nbsp;mechanic,&nbsp;allowing&nbsp;players&nbsp;to&nbsp;change&nbsp;shape,&nbsp;and&nbsp;therefore&nbsp;ability,&nbsp;everytime&nbsp;they&nbsp;die.&nbsp;Environmental&nbsp;storytelling&nbsp;is&nbsp;integrated&nbsp;through&nbsp;dioramas&nbsp;that&nbsp;gradually&nbsp;construct&nbsp;the&nbsp;world&nbsp;while&nbsp;the&nbsp;puzzles&nbsp;are&nbsp;solved.</p>",
+  "contributions": "<p>I&nbsp;took&nbsp;care&nbsp;of&nbsp;designing&nbsp;the&nbsp;core&nbsp;mechanics&nbsp;and&nbsp;levels,&nbsp;as&nbsp;well&nbsp;as&nbsp;programming&nbsp;them.</p>",
   "video_url": "",
   "download_link": "",
   "engine": "Unity",
@@ -24,5 +24,5 @@
     "puzzle"
   ],
   "cover_image": "media/cover.jpg",
-  "short_summary": null
+  "short_summary": "<p>Just&nbsp;Die&nbsp;is&nbsp;a&nbsp;2D&nbsp;puzzle&nbsp;game&nbsp;prototype&nbsp;made&nbsp;in&nbsp;2&nbsp;days&nbsp;where&nbsp;death&nbsp;is&nbsp;the&nbsp;core&nbsp;mechanic,&nbsp;allowing&nbsp;players&nbsp;to&nbsp;change&nbsp;shape,&nbsp;and&nbsp;therefore&nbsp;ability,&nbsp;everytime&nbsp;they&nbsp;die.&nbsp;Environmental&nbsp;storytelling&nbsp;is&nbsp;integrated&nbsp;through&nbsp;dioramas&nbsp;that&nbsp;gradually&nbsp;construct&nbsp;the&nbsp;world&nbsp;while&nbsp;the&nbsp;puzzles&nbsp;are&nbsp;solved.</p>"
 }
