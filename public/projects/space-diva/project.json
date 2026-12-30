@@ -384,7 +384,7 @@
       "video_source": null
     },
     {
-      "callout_style": "success",
+      "callout_style": "info",
       "quote_text": null,
       "images": [],
       "embed_url": null,
@@ -410,7 +410,7 @@
   ],
   "title": "Space Diva",
   "screenshots": [],
-  "contributions": "<p><a href=\"https://store.steampowered.com/app/3044510/Space_Diva/\" rel=\"noopener noreferrer\" target=\"_blank\">Space&nbsp;Diva</a>&nbsp;is&nbsp;a&nbsp;visual&nbsp;novel&nbsp;about&nbsp;the&nbsp;most&nbsp;flamboyant&nbsp;beings&nbsp;in&nbsp;the&nbsp;universe.&nbsp;In&nbsp;this&nbsp;project,&nbsp;I&nbsp;had&nbsp;the&nbsp;opportunity&nbsp;to&nbsp;collaborate&nbsp;with&nbsp;<a href=\"https://rave-team.vercel.app/#\" rel=\"noopener noreferrer\" target=\"_blank\">RaveTeamGames</a>&nbsp;during&nbsp;the&nbsp;early&nbsp;stages&nbsp;of&nbsp;development&nbsp;with&nbsp;<strong>UI&nbsp;</strong>assets,&nbsp;<strong>VFXs&nbsp;</strong>and&nbsp;<strong>shaders</strong>.&nbsp;Moreover,&nbsp;I&nbsp;also&nbsp;helped&nbsp;with&nbsp;<strong>localization&nbsp;</strong>to&nbsp;catalan&nbsp;and&nbsp;english.</p>",
+  "contributions": "<p>In&nbsp;this&nbsp;project,&nbsp;I&nbsp;had&nbsp;the&nbsp;opportunity&nbsp;to&nbsp;collaborate&nbsp;with&nbsp;<a href=\"https://rave-team.vercel.app/#\" rel=\"noopener noreferrer\" target=\"_blank\">RaveTeamGames</a>&nbsp;during&nbsp;the&nbsp;early&nbsp;stages&nbsp;of&nbsp;development&nbsp;with&nbsp;<strong>UI&nbsp;</strong>assets,&nbsp;<strong>VFXs&nbsp;</strong>and&nbsp;<strong>shaders</strong>.&nbsp;Moreover,&nbsp;I&nbsp;also&nbsp;helped&nbsp;with&nbsp;<strong>localization&nbsp;</strong>to&nbsp;catalan&nbsp;and&nbsp;english&nbsp;in&nbsp;the&nbsp;first&nbsp;3&nbsp;levels.</p>",
   "video_url": "",
   "download_link": "",
   "engine": "Godot",
@@ -420,5 +420,5 @@
     "Comedy"
   ],
   "cover_image": "media/cover.jpg",
-  "short_summary": null
+  "short_summary": "<p><a href=\"https://store.steampowered.com/app/3044510/Space_Diva/\" rel=\"noopener noreferrer\" target=\"_blank\">Space&nbsp;Diva</a>&nbsp;is&nbsp;a&nbsp;visual&nbsp;novel&nbsp;about&nbsp;the&nbsp;most&nbsp;flamboyant&nbsp;beings&nbsp;in&nbsp;the&nbsp;universe&nbsp;where&nbsp;you&nbsp;play&nbsp;as&nbsp;Carmen,&nbsp;a&nbsp;somewhat&nbsp;absent-minded&nbsp;middle-aged&nbsp;lady&nbsp;who&nbsp;has&nbsp;to&nbsp;endure&nbsp;bizarre&nbsp;situations&nbsp;in&nbsp;her&nbsp;space&nbsp;truck.</p>"
 }
