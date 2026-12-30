@@ -62,7 +62,7 @@
   ],
   "title": "Short Documentary",
   "screenshots": [],
-  "contributions": "<p>In&nbsp;this&nbsp;3&nbsp;minutes&nbsp;short&nbsp;documentary&nbsp;we&nbsp;explain&nbsp;our&nbsp;creation&nbsp;process&nbsp;to&nbsp;come&nbsp;up&nbsp;with&nbsp;the&nbsp;game&nbsp;Run,&nbsp;Little&nbsp;Auroch.&nbsp;I&nbsp;was&nbsp;responsible&nbsp;of&nbsp;all&nbsp;the&nbsp;media&nbsp;selection,&nbsp;video&nbsp;editing&nbsp;and&nbsp;audio&nbsp;production.</p>",
+  "contributions": "<p>I&nbsp;was&nbsp;responsible&nbsp;of&nbsp;all&nbsp;the&nbsp;media&nbsp;selection,&nbsp;video&nbsp;editing&nbsp;and&nbsp;audio&nbsp;production.</p>",
   "video_url": "",
   "download_link": "https://www.youtube.com/watch?v=az8js50UewE",
   "engine": "Adobe Premiere Pro",
@@ -71,5 +71,5 @@
     "video editing"
   ],
   "cover_image": "media/cover.jpg",
-  "short_summary": null
+  "short_summary": "<p>In&nbsp;this&nbsp;3&nbsp;minutes&nbsp;short&nbsp;documentary&nbsp;we&nbsp;explain&nbsp;our&nbsp;creation&nbsp;process&nbsp;to&nbsp;come&nbsp;up&nbsp;with&nbsp;the&nbsp;game&nbsp;Run,&nbsp;Little&nbsp;Auroch.&nbsp;</p>"
 }
