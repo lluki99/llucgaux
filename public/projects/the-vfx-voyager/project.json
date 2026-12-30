@@ -6,7 +6,10 @@
     "Game Design",
     "VFX",
     "Programming",
-    "Cinematic Designer"
+    "Cinematic Designer",
+    "Level design",
+    "TECHNICAL ARTIST",
+    "Shaders"
   ],
   "year": 2023,
   "is_published": true,
@@ -160,7 +163,7 @@
   ],
   "title": "The VFX Voyager",
   "screenshots": [],
-  "contributions": "<p>The&nbsp;VFX&nbsp;Voyager&nbsp;is&nbsp;a&nbsp;<strong>first-person&nbsp;puzzle&nbsp;</strong>game&nbsp;demo&nbsp;that&nbsp;challenges&nbsp;players&nbsp;to&nbsp;explore&nbsp;a&nbsp;mysterious&nbsp;spaceship&nbsp;and&nbsp;use&nbsp;<strong>portal-based&nbsp;mechanics</strong>&nbsp;to&nbsp;uncover&nbsp;hidden&nbsp;elements&nbsp;and&nbsp;clues&nbsp;that&nbsp;allow&nbsp;them&nbsp;to&nbsp;progress&nbsp;through&nbsp;the&nbsp;level.</p>",
+  "contributions": "<p>I&nbsp;was&nbsp;responsible&nbsp;of&nbsp;the&nbsp;overall&nbsp;game&nbsp;design,&nbsp;including&nbsp;mechanics&nbsp;and&nbsp;levels.&nbsp;I&nbsp;also&nbsp;programmed&nbsp;in&nbsp;blueprints&nbsp;the&nbsp;necessary&nbsp;behaviours.</p>",
   "video_url": null,
   "download_link": "",
   "engine": "Unreal Engine 5",
@@ -170,5 +173,5 @@
     "ADVENTURE"
   ],
   "cover_image": "media/cover.png",
-  "short_summary": null
+  "short_summary": "<p>The&nbsp;VFX&nbsp;Voyager&nbsp;is&nbsp;a&nbsp;<strong>first-person&nbsp;puzzle&nbsp;</strong>game&nbsp;demo&nbsp;that&nbsp;challenges&nbsp;players&nbsp;to&nbsp;explore&nbsp;a&nbsp;mysterious&nbsp;spaceship&nbsp;and&nbsp;use&nbsp;<strong>portal-based&nbsp;mechanics</strong>&nbsp;to&nbsp;uncover&nbsp;hidden&nbsp;elements&nbsp;and&nbsp;clues&nbsp;that&nbsp;allow&nbsp;them&nbsp;to&nbsp;progress&nbsp;through&nbsp;the&nbsp;level.</p>"
 }
