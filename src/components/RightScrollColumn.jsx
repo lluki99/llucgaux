@@ -34,7 +34,7 @@ export default function RightScrollColumn({ children, className = "", height }) 
   return (
     <div
       className="relative min-w-0 md:h-[var(--right-viewport-h)]"
-      style={{ "--right-viewport-h": height ? `${height}px` : "auto" }}
+      style={{ "--right-viewport-h": height ? `max(${height}px, 75vh)` : "auto" }}
     >
       <div
         ref={scrollRef}
