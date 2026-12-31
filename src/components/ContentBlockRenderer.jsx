@@ -136,7 +136,15 @@ export default function ContentBlockRenderer({ block }) {
         </div>
       );
     case "embed":
-      return <EmbedBlock url={block.embed_url} title={block.title} />;
+      return (
+        <EmbedBlock
+          url={block.embed_url}
+          title={block.title}
+          zoom={block.embed_zoom}
+          fitWidth={block.embed_fit_width}
+          height={block.embed_height}
+        />
+      );
     case "before_after":
       return (
         <div>

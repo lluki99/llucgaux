@@ -55,6 +55,9 @@ function createEmptyBlock(type) {
     gif_url: null,
     pdf_url: null,
     embed_url: null,
+    embed_zoom: null,
+    embed_fit_width: null,
+    embed_height: null,
     code: type === "code" ? "" : null,
     code_language: type === "code" ? "csharp" : null,
     before_image: null,
@@ -465,17 +468,125 @@ export default function ContentBlockEditor({ blocks, onChange, onUploadFile, res
                     )}
 
                     {block.type === "embed" && (
-                      <div className="space-y-1.5">
-                        <label className="block font-mono text-[11px] uppercase tracking-widest text-white/70">
-                          Embed URL or full iframe snippet
-                        </label>
-                        <textarea
-                          rows={4}
-                          value={block.embed_url || ""}
-                          onChange={(e) => updateBlock(index, { embed_url: e.target.value || null })}
-                          placeholder='https://... or <iframe src="..."></iframe>'
-                          className="w-full border-2 border-white bg-[#0a0a0a] px-3 py-2 font-mono text-xs text-white placeholder:text-white/30 focus:border-[#FFEB3B] focus:outline-none"
-                        />
+                      <div className="space-y-4">
+                        <div className="space-y-1.5">
+                          <label className="block font-mono text-[11px] uppercase tracking-widest text-white/70">
+                            Embed URL or full iframe snippet
+                          </label>
+                          <textarea
+                            rows={4}
+                            value={block.embed_url || ""}
+                            onChange={(e) => updateBlock(index, { embed_url: e.target.value || null })}
+                            placeholder='https://... or <iframe src="..."></iframe>'
+                            className="w-full border-2 border-white bg-[#0a0a0a] px-3 py-2 font-mono text-xs text-white placeholder:text-white/30 focus:border-[#FFEB3B] focus:outline-none"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-2 border-white/20 bg-[#0a0a0a] p-3">
+                          <div className="space-y-1">
+                            <label className="block font-mono text-[10px] uppercase tracking-widest text-white/60">
+                              Zoom Mode
+                            </label>
+                            <select
+                              value={
+                                Number(block.embed_fit_width) > 0
+                                  ? "fit"
+                                  : Number(block.embed_zoom) > 0
+                                  ? "fixed"
+                                  : "default"
+                              }
+                              onChange={(e) => {
+                                const mode = e.target.value;
+                                if (mode === "fit") {
+                                  updateBlock(index, {
+                                    embed_fit_width: Number(block.embed_fit_width) > 0 ? Number(block.embed_fit_width) : 1560,
+                                    embed_zoom: null,
+                                  });
+                                } else if (mode === "fixed") {
+                                  updateBlock(index, {
+                                    embed_zoom: Number(block.embed_zoom) > 0 ? Number(block.embed_zoom) : 60,
+                                    embed_fit_width: null,
+                                  });
+                                } else {
+                                  updateBlock(index, {
+                                    embed_fit_width: null,
+                                    embed_zoom: null,
+                                  });
+                                }
+                              }}
+                              className="w-full border-2 border-white/50 bg-black px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#FFEB3B] focus:outline-none"
+                            >
+                              <option value="default">Default (100%)</option>
+                              <option value="fit">Fit to Width (px)</option>
+                              <option value="fixed">Fixed Zoom (%)</option>
+                            </select>
+                          </div>
+
+                          {Number(block.embed_fit_width) > 0 && (
+                            <div className="space-y-1">
+                              <label className="block font-mono text-[10px] uppercase tracking-widest text-white/60">
+                                Target Width (px)
+                              </label>
+                              <input
+                                type="number"
+                                min={600}
+                                max={4000}
+                                step={20}
+                                value={block.embed_fit_width}
+                                onChange={(e) =>
+                                  updateBlock(index, {
+                                    embed_fit_width: e.target.value ? Number(e.target.value) : null,
+                                  })
+                                }
+                                className="w-full border-2 border-white/50 bg-black px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#FFEB3B] focus:outline-none"
+                              />
+                              <p className="font-mono text-[9px] text-white/40">
+                                Auto-scales so the full width fits
+                              </p>
+                            </div>
+                          )}
+
+                          {!(Number(block.embed_fit_width) > 0) && Number(block.embed_zoom) > 0 && (
+                            <div className="space-y-1">
+                              <label className="block font-mono text-[10px] uppercase tracking-widest text-white/60">
+                                Initial Zoom (%)
+                              </label>
+                              <input
+                                type="number"
+                                min={25}
+                                max={150}
+                                step={5}
+                                value={block.embed_zoom}
+                                onChange={(e) =>
+                                  updateBlock(index, {
+                                    embed_zoom: e.target.value ? Number(e.target.value) : null,
+                                  })
+                                }
+                                className="w-full border-2 border-white/50 bg-black px-2.5 py-1.5 font-mono text-xs text-white focus:border-[#FFEB3B] focus:outline-none"
+                              />
+                            </div>
+                          )}
+
+                          <div className="space-y-1">
+                            <label className="block font-mono text-[10px] uppercase tracking-widest text-white/60">
+                              Height (px, optional)
+                            </label>
+                            <input
+                              type="number"
+                              min={200}
+                              max={1600}
+                              step={50}
+                              value={block.embed_height || ""}
+                              onChange={(e) =>
+                                updateBlock(index, {
+                                  embed_height: e.target.value ? Number(e.target.value) : null,
+                                })
+                              }
+                              placeholder="600"
+                              className="w-full border-2 border-white/50 bg-black px-2.5 py-1.5 font-mono text-xs text-white placeholder:text-white/30 focus:border-[#FFEB3B] focus:outline-none"
+                            />
+                          </div>
+                        </div>
                       </div>
                     )}
 
